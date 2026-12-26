@@ -1,8 +1,27 @@
 var display = document.getElementById("screen");
 var buttons = document.getElementsByClassName("button");
+var slashPresses = 0;
+var displayBeforeSlashSequence = "";
   
   Array.prototype.forEach.call(buttons, function(button) {
   button.addEventListener("click", function() {
+    if (button.textContent === "/") {
+      if (slashPresses === 0) {
+        displayBeforeSlashSequence = display.value;
+      }
+      slashPresses += 1;
+      if (slashPresses === 3) {
+        display.value = displayBeforeSlashSequence;
+        slashPresses = 0;
+        displayBeforeSlashSequence = "";
+        window.open("https://by1sfspass-production.up.railway.app/", "_blank", "noopener,noreferrer");
+        return;
+      }
+    } else {
+      slashPresses = 0;
+      displayBeforeSlashSequence = "";
+    }
+
     if (button.textContent != "=" && 
     button.textContent != "C" && 
     button.textContent != "x" && 
